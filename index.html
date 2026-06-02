@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitax Bot - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .menu-item:hover { background-color: #374151; color: #60A5FA; }
+        .menu-active { background-color: #1F2937; border-left: 4px solid #3B82F6; color: #60A5FA; }
+    </style>
+</head>
+<body class="bg-gray-100 flex font-sans">
+
+    <aside class="w-64 bg-gray-900 text-white min-h-screen flex flex-col shadow-lg">
+        <div class="p-4 border-b border-gray-800 flex items-center justify-between">
+            <h1 class="text-xl font-bold text-blue-400"><i class="fa-solid fa-robot mr-2"></i> Vitax Admin</h1>
+        </div>
+        
+        <div class="p-4">
+            <button id="toggleBotStatus" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition">
+                <i class="fa-solid fa-circle-check mr-2"></i> Hệ Thống: ĐANG MỞ
+            </button>
+        </div>
+
+        <nav class="flex-1 px-2 py-4 space-y-1 overflow-y-auto">
+            <a href="#" class="menu-item menu-active block px-4 py-2 rounded text-sm font-medium">
+                <i class="fa-solid fa-chart-line w-6"></i> Thống Kê Tổng Quan
+            </a>
+            
+            <p class="px-4 pt-4 pb-2 text-xs font-semibold text-gray-500 uppercase">Quản lý User</p>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-magnifying-glass w-6"></i> Xem Thông Tin User</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-money-bill-transfer w-6"></i> Cộng / Trừ Tiền</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-ban w-6"></i> Ban / Unban User</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-users-gear w-6"></i> Quản Lý Đại Lý</a>
+
+            <p class="px-4 pt-4 pb-2 text-xs font-semibold text-gray-500 uppercase">Dịch Vụ & Kho</p>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-gamepad w-6"></i> Kho Acc KM</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-sim-card w-6"></i> Kho SIM</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-building-columns w-6"></i> Data Bank</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-ticket w-6"></i> Đơn MBB (Chờ duyệt)</a>
+
+            <p class="px-4 pt-4 pb-2 text-xs font-semibold text-gray-500 uppercase">Công Cụ Hệ Thống</p>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-phone w-6"></i> Check Số Điện Thoại</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-network-wired w-6"></i> Check IP</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-bullhorn w-6"></i> Gửi Thông Báo (Send All)</a>
+            <a href="#" class="menu-item block px-4 py-2 rounded text-sm font-medium"><i class="fa-solid fa-user-shield w-6"></i> Quản Lý Admin</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800">Thống Kê Tổng Quan</h2>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-600">Xin chào, <span class="font-bold">Super Admin</span></span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" class="w-10 h-10 rounded-full" alt="Admin">
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
+                <p class="text-gray-500 text-sm font-medium">Doanh Thu Hôm Nay</p>
+                <p class="text-2xl font-bold text-gray-800">1,250,000 đ</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
+                <p class="text-gray-500 text-sm font-medium">Lợi Nhuận Hôm Nay</p>
+                <p class="text-2xl font-bold text-gray-800">450,000 đ</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-purple-500">
+                <p class="text-gray-500 text-sm font-medium">User Mới Hôm Nay</p>
+                <p class="text-2xl font-bold text-gray-800">24</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow border-l-4 border-red-500">
+                <p class="text-gray-500 text-sm font-medium">Đơn MBB Chờ Duyệt</p>
+                <p class="text-2xl font-bold text-red-600">5 <span class="text-sm font-normal text-gray-500">đơn</span></p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h3 class="text-xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-magnifying-glass text-blue-500 mr-2"></i> Tra cứu nhanh User</h3>
+            <div class="flex gap-4">
+                <input type="number" placeholder="Nhập User ID (VD: 5009620130)" class="flex-1 px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded transition">
+                    Tra Cứu
+                </button>
+            </div>
+            <div class="mt-4 p-4 bg-gray-50 rounded hidden" id="userResult">
+                </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-money-bill text-green-500 mr-2"></i> Cộng / Trừ Tiền</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">User ID</label>
+                        <input type="number" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500" placeholder="Nhập ID">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Số tiền (VNĐ)</label>
+                        <input type="number" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500" placeholder="Nhập số tiền">
+                    </div>
+                    <div class="flex gap-4 pt-2">
+                        <button class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-2 rounded transition">Cộng Tiền</button>
+                        <button class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded transition">Trừ Tiền</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-xl font-bold mb-4 border-b pb-2"><i class="fa-solid fa-bullhorn text-yellow-500 mr-2"></i> Gửi Thông Báo (Send All)</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Nội dung tin nhắn (Hỗ trợ HTML)</label>
+                        <textarea rows="4" class="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500" placeholder="<b>Chào anh em!</b> Hôm nay bot có sự kiện..."></textarea>
+                    </div>
+                    <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 rounded transition">
+                        Phát Sóng Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // JS xử lý hiệu ứng cơ bản (Nút đóng/mở bot)
+        const btnToggle = document.getElementById('toggleBotStatus');
+        let isBotOpen = true;
+
+        btnToggle.addEventListener('click', () => {
+            isBotOpen = !isBotOpen;
+            if(isBotOpen) {
+                btnToggle.className = "w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition";
+                btnToggle.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i> Hệ Thống: ĐANG MỞ';
+            } else {
+                btnToggle.className = "w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition";
+                btnToggle.innerHTML = '<i class="fa-solid fa-lock mr-2"></i> Hệ Thống: ĐANG KHÓA';
+            }
+            // Ở thực tế, bạn sẽ gọi API fetch() tới VPS để update DB (bảng system_settings)
+            // fetch('https://api.vps-cua-ban.com/admin/toggle_lock', { method: 'POST' })
+        });
+    </script>
+</body>
+</html>
